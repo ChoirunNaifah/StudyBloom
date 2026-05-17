@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyBloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Auth View -->
+  <section id="auth-view" class="auth-container active">
+    <div class="auth-card">
+      <div class="brand" style="justify-content: center; margin-bottom: 24px;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" class="brand-logo" stroke="url(#brand-grad-auth)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <linearGradient id="brand-grad-auth" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF6A88" />
+              <stop offset="100%" stop-color="#FF99AC" />
+            </linearGradient>
+          </defs>
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+        </svg>
+        <span>StudyBloom</span>
+      </div>
+      
+      <div id="auth-forms">
+        <div id="login-form-div">
+          <h2 style="text-align: center; margin-bottom: 24px;">Welcome Back</h2>
+          <form id="login-form">
+            <div class="input-group">
+              <label>Username</label>
+              <input type="text" id="login-username" class="input-field" placeholder="Enter username" required>
+            </div>
+            <div class="input-group">
+              <label>Password</label>
+              <input type="password" id="login-password" class="input-field" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Login</button>
+          </form>
+          <p style="text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted);">
+            Don't have an account? <a href="#" id="show-register" style="color: var(--primary); font-weight: 600;">Register here</a>
+          </p>
+        </div>
+
+        <div id="register-form-div" style="display: none;">
+          <h2 style="text-align: center; margin-bottom: 24px;">Create Account</h2>
+          <form id="register-form">
+            <div class="input-group">
+              <label>Username</label>
+              <input type="text" id="reg-username" class="input-field" placeholder="Pick a username" required>
+            </div>
+            <div class="input-group">
+              <label>Password</label>
+              <input type="password" id="reg-password" class="input-field" placeholder="Create a password" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+          </form>
+          <p style="text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted);">
+            Already have an account? <a href="#" id="show-login" style="color: var(--primary); font-weight: 600;">Login here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Layout -->
+  <div class="app-container" id="main-app" style="display: none;">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" class="brand-logo" stroke="url(#brand-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF6A88" />
+              <stop offset="100%" stop-color="#FF99AC" />
+            </linearGradient>
+          </defs>
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+        </svg>
+        <span>StudyBloom</span>
+      </div>
+      
+      <div class="nav-links">
+        <button class="nav-btn active" data-target="dashboard">
+          <i data-lucide="layout-dashboard"></i> <span>Dashboard</span>
+        </button>
+        <button class="nav-btn" data-target="pomodoro">
+          <i data-lucide="timer"></i> <span>Pomodoro</span>
+        </button>
+        <button class="nav-btn" data-target="todos">
+          <i data-lucide="check-square"></i> <span>Tasks</span>
+        </button>
+        <button class="nav-btn" data-target="notes">
+          <i data-lucide="book-open"></i> <span>Notes</span>
+        </button>
+        <button class="nav-btn" id="logout-btn" style="margin-top: 10px; color: #ff6b6b;">
+          <i data-lucide="log-out"></i> <span>Logout</span>
+        </button>
+      </div>
+
+      <div class="music-widget">
+        <div class="music-visualizer" id="visualizer">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div class="music-header">
+          <div class="stat-icon" id="music-icon-bg" style="background: var(--pastel-pink); width: 40px; height: 40px; transition: var(--transition);"><i id="music-icon" data-lucide="cloud-rain" style="width:20px; transition: var(--transition);"></i></div>
+          <div class="music-info">
+            <select id="music-select" class="music-title" style="background: transparent; border: none; outline: none; font-weight: 600; color: var(--text-main); font-family: var(--font-body); cursor: pointer; padding: 0; appearance: none; -webkit-appearance: none;">
+              <option value="rain" data-src="https://actions.google.com/sounds/v1/weather/rain_heavy_loud.ogg" data-icon="cloud-rain" data-color="var(--pastel-pink)">Ambient Rain</option>
+              <option value="forest" data-src="https://actions.google.com/sounds/v1/water/small_stream_with_birds.ogg" data-icon="trees" data-color="var(--pastel-sage)">Forest Stream</option>
+              <option value="fire" data-src="https://actions.google.com/sounds/v1/ambiences/fire_crackling.ogg" data-icon="flame" data-color="var(--pastel-peach)">Cozy Fire</option>
+              <option value="ocean" data-src="https://actions.google.com/sounds/v1/water/waves_crashing_on_rock_beach.ogg" data-icon="waves" data-color="#D6E4FF">Ocean Waves</option>
+            </select>
+            <span class="music-subtitle">Focus & Relax</span>
+          </div>
+        </div>
+        <div class="music-controls">
+          <button class="btn btn-icon btn-outline" id="music-play-btn"><i data-lucide="play"></i></button>
+          <input type="range" class="volume-slider" id="music-volume" min="0" max="1" step="0.05" value="0.5">
+        </div>
+        <!-- Using highly reliable Google sounds URL -->
+        <audio id="bg-audio" loop crossorigin="anonymous" src="https://actions.google.com/sounds/v1/weather/rain_heavy_loud.ogg"></audio>
+      </div>
+    </nav>
+    
+    <main class="content">
+      <!-- Shimmer Loader -->
+      <div id="loading" class="shimmer-container">
+        <div class="skeleton shimmer-header"></div>
+        <div class="shimmer-grid">
+          <div class="skeleton shimmer-card"></div>
+          <div class="skeleton shimmer-card"></div>
+          <div class="skeleton shimmer-card"></div>
+        </div>
+      </div>
+      
+      <section id="dashboard" class="view active">
+        <div class="header-row stagger-1">
+          <div class="greeting-section" style="display: flex; align-items: center; gap: 20px;">
+            <div class="profile-avatar-container">
+              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" id="user-avatar" class="user-avatar-img">
+              <button class="avatar-edit-btn" id="change-avatar"><i data-lucide="camera" style="width:12px;"></i></button>
+            </div>
+            <div>
+              <h1 id="greeting">Good Morning, </h1>
+              <input type="text" id="username-input" class="editable-name" value="Student">
+              <p class="quote" id="daily-quote">"The secret of getting ahead is getting started."</p>
+            </div>
+          </div>
+          <p id="current-date" style="color: var(--text-muted); font-weight: 500;"></p>
+        </div>
+
+        <div class="grid-3 stagger-2">
+          <div class="card stat-card">
+            <div class="stat-icon"><i data-lucide="check-circle-2"></i></div>
+            <div class="stat-info">
+              <span>Tasks Completed</span>
+              <h2 id="stat-tasks">0</h2>
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon" style="background: var(--pastel-peach); color: #d35400;"><i data-lucide="clock"></i></div>
+            <div class="stat-info">
+              <span>Focus Minutes</span>
+              <h2 id="stat-minutes">0</h2>
+            </div>
+          </div>
+          <div class="card goal-card">
+            <h4>Daily Goal</h4>
+            <div style="position: relative; display: flex; align-items: center; justify-content: center;">
+              <svg class="progress-ring" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="transparent" stroke="var(--border)" stroke-width="8" />
+                <circle id="goal-progress" cx="60" cy="60" r="50" fill="transparent" stroke="var(--primary)" stroke-width="8" stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round" />
+              </svg>
+              <div style="position: absolute; font-weight: bold; font-size: 18px;" id="goal-text">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stagger-3" style="margin-top: 32px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px;">
+          <div class="card weekly-chart-card">
+             <h3 style="margin-bottom: 20px;">Weekly Progress</h3>
+             <div class="weekly-chart" id="weekly-chart">
+               <!-- Bars generated by JS -->
+             </div>
+          </div>
+          <div>
+            <div class="header-row" style="margin-bottom: 16px;">
+              <h3>Top Priorities</h3>
+              <button class="btn btn-outline" onclick="app.switchTab('todos')">View All</button>
+            </div>
+            <div class="todo-list" id="dash-todos"></div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Pomodoro View -->
+      <section id="pomodoro" class="view">
+        <div class="pomodoro-container">
+          <div class="timer-tabs">
+            <button class="timer-tab active" data-mode="focus">Focus Time</button>
+            <button class="timer-tab" data-mode="short">Short Break</button>
+            <button class="timer-tab" data-mode="long">Long Break</button>
+          </div>
+          
+          <div class="timer-display">
+            <!-- Background circle -->
+            <svg style="position: absolute; width:100%; height:100%;" viewBox="0 0 300 300">
+              <circle cx="150" cy="150" r="140" fill="transparent" stroke="var(--border)" stroke-width="10" />
+              <circle id="timer-progress" cx="150" cy="150" r="140" fill="transparent" stroke="url(#gradient)" stroke-width="10" stroke-dasharray="879.6" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 150 150)" style="transition: stroke-dashoffset 1s linear;" />
+              <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FF6A88" />
+                  <stop offset="100%" stop-color="#FF99AC" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="timer-text" id="timer-text">25:00</div>
+          </div>
+          
+          <div class="timer-controls">
+            <button id="pomo-toggle" class="btn" style="width: 140px; font-size: 18px;"><i data-lucide="play"></i> Start</button>
+            <div class="pomo-settings-group">
+               <button id="pomo-reset" class="btn btn-outline" style="width: 50px;"><i data-lucide="rotate-ccw"></i></button>
+               <select id="pomo-sound-select" class="btn btn-outline" style="width: 110px; font-size: 12px; padding: 12px 10px;">
+                 <option value="bell">Soft Bell</option>
+                 <option value="beep">Digital Beep</option>
+                 <option value="gong">Peaceful Gong</option>
+               </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ToDo View -->
+      <section id="todos" class="view">
+        <div style="margin-bottom: 24px;">
+           <h2>Task Manager</h2>
+        </div>
+        <div class="todo-layout">
+          <!-- Add Form -->
+          <form class="card" id="todo-form">
+            <h3 style="margin-bottom: 20px;">New Task</h3>
+            <div class="input-group">
+              <label>Task Title</label>
+              <input type="text" id="todo-title" class="input-field" placeholder="What needs to be done?" required>
+            </div>
+            <div class="input-group">
+              <label>Deadline</label>
+              <input type="date" id="todo-date" class="input-field">
+            </div>
+            <div class="input-group">
+              <label>Priority</label>
+              <select id="todo-priority" class="input-field">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Add Task</button>
+          </form>
+
+          <!-- List -->
+          <div>
+            <div class="todo-filters">
+              <button class="todo-filter active" data-filter="all">All</button>
+              <button class="todo-filter" data-filter="pending">Pending</button>
+              <button class="todo-filter" data-filter="completed">Completed</button>
+            </div>
+            <div class="todo-list" id="main-todo-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notes View -->
+      <section id="notes" class="view">
+        <div class="notes-header">
+          <h2>Study Notes</h2>
+          <div class="header-row" style="margin: 0; align-items:center; gap:20px;">
+             <div class="search-bar" style="position: relative; display: flex; align-items: center;">
+               <i data-lucide="search" style="position: absolute; left: 16px;"></i>
+               <input type="text" id="note-search" class="input-field" placeholder="Search notes..." style="padding-right: 100px;">
+               <button class="btn" style="position: absolute; right: 4px; padding: 8px 16px; font-size: 14px;" onclick="app.renderNotes(document.getElementById('note-search').value)">Search</button>
+             </div>
+             <button class="btn" onclick="app.openNoteModal()"><i data-lucide="plus"></i> New Note</button>
+          </div>
+        </div>
+        <div class="notes-grid" id="notes-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Note Modal -->
+  <div class="modal-overlay" id="note-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="note-modal-title">Edit Note</h3>
+        <button class="btn-icon btn-outline" style="border:none;" onclick="app.closeNoteModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="note-form">
+          <input type="hidden" id="note-id">
+          <div class="input-group">
+            <label>Title</label>
+            <input type="text" id="note-ti" class="input-field" required>
+          </div>
+          <div class="input-group">
+            <label>Category Tag</label>
+            <input type="text" id="note-tag" class="input-field" placeholder="e.g. Science">
+          </div>
+          <div class="input-group">
+            <label>Content</label>
+            <textarea id="note-content" class="input-field" rows="6" required style="resize: vertical;"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" onclick="app.closeNoteModal()">Cancel</button>
+        <button class="btn" form="note-form" type="submit">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+  
+  <script type="module" src="/script.js"></script>
+</body>
+</html>
